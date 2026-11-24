@@ -9,7 +9,7 @@ namespace IntrAgile\MnbExchangeRates\Transport;
  */
 final readonly class SoapRequest
 {
-    public const string NAMESPACE = 'http://www.mnb.hu/webservices/';
+    public const string XML_NAMESPACE = 'http://www.mnb.hu/webservices/';
 
     /**
      * @param  array<string, string>  $arguments  element name => value, in the order the service expects
@@ -21,7 +21,7 @@ final readonly class SoapRequest
 
     public function soapAction(): string
     {
-        return self::NAMESPACE.'MNBArfolyamServiceSoap/'.$this->operation;
+        return self::XML_NAMESPACE.'MNBArfolyamServiceSoap/'.$this->operation;
     }
 
     public function envelope(): string
@@ -34,7 +34,7 @@ final readonly class SoapRequest
 
         return '<?xml version="1.0" encoding="utf-8"?>'
             .'<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body>'
-            .'<'.$this->operation.' xmlns="'.self::NAMESPACE.'">'.$arguments.'</'.$this->operation.'>'
+            .'<'.$this->operation.' xmlns="'.self::XML_NAMESPACE.'">'.$arguments.'</'.$this->operation.'>'
             .'</soap:Body></soap:Envelope>';
     }
 
